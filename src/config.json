@@ -1,0 +1,6 @@
+{
+  "name": "Daybook",
+  "palette": {"background":"#FAF7F1","ink":"#302F29","accent":"#335F52"},
+  "pages": {"dashboard":"home.html","journal":"journal.html"},
+  "permissions": ["script","journal","journal.add","storage"]
+}
