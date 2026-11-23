@@ -58,3 +58,9 @@ Ask for only what you use. Users can decline each permission. Check for missing 
 - `compose`, `editJournal`, `addMember` and `editMember` open System editors.
 - `link` asks to open an HTTPS url in the browser.
 - `network` requires a fixed HTTPS endpoint in the config. System shows the user the destination and fields before posting JSON. Read the response from data.network on refresh. Show suggested changes for review and use a separate button to save them.
+
+## Add resources
+
+Put a PNG, JPEG, GIF or WebP file beside your HTML and use its filename in an image tag such as `<img src="leaf.png" alt="Leaf">`. The builder embeds images in the package. The size limit includes their encoded bytes.
+
+The event handler also receives `resources`. Read a custom text file with `resources["story.txt"]` or parse a JSON file with `JSON.parse(resources["levels.json"])`. Extra CSS and JavaScript files are available as text. Only style.css and main.js load automatically.

@@ -14,6 +14,10 @@ function clean(html){
  const allowed='main nav section div span header footer article aside h1 h2 h3 h4 h5 h6 p a b strong small i em ul ol li br hr img form label input textarea select option button fieldset legend details summary table tbody thead tr td th pre code progress canvas figure figcaption time'.split(' ');
  for(const n of template.content.querySelectorAll('*')){
   if(!allowed.includes(n.localName)||n.namespaceURI!=='http://www.w3.org/1999/xhtml'){n.remove();continue}
+  if(n.localName==='img'){
+   const name=n.getAttribute('src');
+   if(name&&Object.hasOwn(packet.resources||{},name))n.setAttribute('src',packet.resources[name]);
+  }
   for(const a of [...n.attributes]){
    if(!/^(id|class|style|type|name|value|placeholder|for|title|role|alt|required|disabled|checked|selected|multiple|min|max|step|rows|cols|width|height|aria-[\w-]+|data-[\w-]+)$/.test(a.name)&&!(a.name==='src'&&n.localName==='img'&&/^data:image\/(png|jpeg|webp|gif);base64,/i.test(a.value)))n.removeAttribute(a.name)
   }
@@ -44,7 +48,7 @@ function run(event,fields={},interactive=false){
    if(interactive&&r.op)send(r.op,r.fields);
   }catch{fail()}
  };
- w.postMessage({page,event,fields,state,data:packet.data});
+ w.postMessage({page,event,fields,state,data:packet.data,resources:packet.resources});
 }
 function openPage(key){
  if(!Object.hasOwn(packet.pages,key))return;

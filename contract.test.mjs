@@ -22,3 +22,9 @@ for (const [label, changes] of Object.entries({
 test('counts bytes for the size limit', () => {
   assert.throws(() => build({...project({}).files,'style.css':'é'.repeat(530000)}), /1 MiB/)
 })
+
+test('embeds flat resources and rejects paths', () => {
+  const files = {...project({}).files, 'leaf.png':'data:image/png;base64,YQ==', 'notes.txt':'Hello'}
+  assert.deepEqual(build(files).files,files)
+  assert.throws(() => build({...files,'../notes.txt':'outside'}))
+})
