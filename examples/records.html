@@ -1,0 +1,83 @@
+<main>
+  <h1>Record examples</h1>
+  <p class="hint">
+    Use a test profile. Submitting writes changes real records. A question mark
+    means a field is optional.
+  </p>
+  <form data-event="prepare">
+    <label
+      >Operation<select name="operation">
+        <option value="channels">channels</option>
+        <option value="messages">messages</option>
+        <option value="journalEntries">journalEntries</option>
+        <option value="profiles">profiles</option>
+        <option value="history">history</option>
+        <option value="pollDetails">pollDetails</option>
+        <option value="pollVotes">pollVotes</option>
+        <option value="folders">folders</option>
+        <option value="headspaces">headspaces</option>
+        <option value="fields">fields</option>
+        <option value="fieldValues">fieldValues</option>
+        <option value="frontMessages">frontMessages</option>
+        <option value="relationships">relationships</option>
+        <option value="memberTemplate">memberTemplate</option>
+        <option value="relationships.add">relationships.add</option>
+        <option value="relationships.update">relationships.update</option>
+        <option value="relationships.delete">relationships.delete</option>
+        <option value="memberTemplate.update">memberTemplate.update</option>
+        <option value="channels.add">channels.add</option>
+        <option value="channels.update">channels.update</option>
+        <option value="channels.delete">channels.delete</option>
+        <option value="messages.send">messages.send</option>
+        <option value="messages.update">messages.update</option>
+        <option value="messages.pin">messages.pin</option>
+        <option value="messages.react">messages.react</option>
+        <option value="messages.delete">messages.delete</option>
+        <option value="journalEntries.add">journalEntries.add</option>
+        <option value="journalEntries.update">journalEntries.update</option>
+        <option value="journal.delete">journal.delete</option>
+        <option value="journal.hide">journal.hide</option>
+        <option value="profiles.add">profiles.add</option>
+        <option value="profiles.update">profiles.update</option>
+        <option value="members.archive">members.archive</option>
+        <option value="front.start">front.start</option>
+        <option value="front.end">front.end</option>
+        <option value="history.add">history.add</option>
+        <option value="history.update">history.update</option>
+        <option value="history.delete">history.delete</option>
+        <option value="polls.add">polls.add</option>
+        <option value="polls.vote">polls.vote</option>
+        <option value="polls.voteUnknown">polls.voteUnknown</option>
+        <option value="polls.unvote">polls.unvote</option>
+        <option value="polls.unknown">polls.unknown</option>
+        <option value="polls.close">polls.close</option>
+        <option value="polls.delete">polls.delete</option>
+        <option value="folders.add">folders.add</option>
+        <option value="folders.update">folders.update</option>
+        <option value="folders.assign">folders.assign</option>
+        <option value="folders.move">folders.move</option>
+        <option value="folders.delete">folders.delete</option>
+        <option value="headspaces.add">headspaces.add</option>
+        <option value="headspaces.update">headspaces.update</option>
+        <option value="headspaces.delete">headspaces.delete</option>
+        <option value="fields.add">fields.add</option>
+        <option value="fields.update">fields.update</option>
+        <option value="fields.delete">fields.delete</option>
+        <option value="fieldValues.update">fieldValues.update</option>
+        <option value="frontMessages.send">frontMessages.send</option>
+        <option value="frontMessages.read">frontMessages.read</option>
+        <option value="frontMessages.delete">frontMessages.delete</option>
+      </select></label
+    >
+    <button>Prepare</button>
+  </form>
+  <p id="instruction"></p>
+  <form data-event="submitRecord">
+    <label
+      >JSON fields<textarea id="arguments" name="args" rows="6">{}</textarea>
+    </label>
+    <button>Submit prepared operation</button>
+  </form>
+  <pre id="output"></pre>
+  <nav><button data-page="dashboard">Home</button></nav>
+</main>

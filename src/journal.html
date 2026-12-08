@@ -1,10 +1,29 @@
 <main>
-  <button data-page="dashboard">Home</button>
   <h1>Journal</h1>
-  <form data-action="journal.add">
-    <label>Your note<textarea name="text" required></textarea></label>
+  <p id="notice" role="alert"></p>
+  <form data-event="addEntry">
+    <label
+      >New entry<textarea id="entry" name="text" required></textarea>
+    </label>
+    <div id="authors"></div>
+    <label>Feeling<input id="emotion" name="emotion" /></label>
+    <label>Tags, separated by commas<input id="tags" name="tags" /></label>
     <button>Save entry</button>
   </form>
-  <button data-event="recent">Read recent entries</button>
-  <section id="notes"></section>
+  <h2>Entries</h2>
+  <form data-event="find" class="inline">
+    <label>Search loaded entries<input type="search" name="q" /></label>
+    <button>Search</button>
+  </form>
+  <div id="records">Open System to read your journal.</div>
+  <div id="system" class="row">
+    <button data-native="journal">Open in System</button>
+  </div>
+  <nav class="tabs" aria-label="Pages">
+    <button data-page="dashboard">Home</button>
+    <button data-page="switching">Switch</button>
+    <button data-page="journal" aria-current="page">Journal</button>
+    <button data-page="members">Members</button>
+    <button data-page="tools">More</button>
+  </nav>
 </main>

@@ -1,0 +1,34 @@
+<main>
+  <h1>Polls</h1>
+  <p id="notice" role="alert"></p>
+  <div id="ballots">Open System to see polls.</div>
+  <details>
+    <summary>New poll</summary>
+    <form data-event="addPoll">
+      <label>Question<input id="question" name="question" required /></label>
+      <label
+        >Options, one per line<textarea
+          id="options"
+          name="options"
+          required
+        ></textarea>
+      </label>
+      <label class="check"
+        ><input type="checkbox" name="anonymous" /><span
+          >Allow anonymous votes</span
+        ></label
+      >
+      <button>Create poll</button>
+    </form>
+  </details>
+  <div id="system" class="row">
+    <button data-native="polls">Open in System</button>
+  </div>
+  <nav class="tabs" aria-label="Pages">
+    <button data-page="dashboard">Home</button>
+    <button data-page="switching">Switch</button>
+    <button data-page="journal">Journal</button>
+    <button data-page="members">Members</button>
+    <button data-page="tools" aria-current="page">More</button>
+  </nav>
+</main>

@@ -1,0 +1,30 @@
+<main>
+  <h1>Chat</h1>
+  <p id="notice" role="alert"></p>
+  <div id="channels" class="row"></div>
+  <form data-event="send">
+    <div id="sender"></div>
+    <label
+      >Message<textarea id="message" name="text" required></textarea>
+    </label>
+    <button>Send</button>
+  </form>
+  <div id="thread">Open System to read messages.</div>
+  <details>
+    <summary>New channel</summary>
+    <form data-action="channels.add">
+      <label>Channel name<input name="name" required /></label>
+      <button>Create channel</button>
+    </form>
+  </details>
+  <div id="system" class="row">
+    <button data-native="chat">Open in System</button>
+  </div>
+  <nav class="tabs" aria-label="Pages">
+    <button data-page="dashboard">Home</button>
+    <button data-page="switching">Switch</button>
+    <button data-page="journal">Journal</button>
+    <button data-page="members">Members</button>
+    <button data-page="tools" aria-current="page">More</button>
+  </nav>
+</main>

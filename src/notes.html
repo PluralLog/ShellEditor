@@ -1,0 +1,19 @@
+<main>
+  <h1>Notes</h1>
+  <p id="notice" role="alert"></p>
+  <p class="hint">Leave a message for someone to find when they next front.</p>
+  <form data-event="leaveNote">
+    <div id="people"></div>
+    <label>Note<textarea id="note" name="text" required></textarea></label>
+    <button>Leave note</button>
+  </form>
+  <div id="records"></div>
+  <div id="system" class="row"></div>
+  <nav class="tabs" aria-label="Pages">
+    <button data-page="dashboard">Home</button>
+    <button data-page="switching">Switch</button>
+    <button data-page="journal">Journal</button>
+    <button data-page="members">Members</button>
+    <button data-page="tools" aria-current="page">More</button>
+  </nav>
+</main>

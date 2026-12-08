@@ -1,6 +1,26 @@
 <main>
   <h1>Daybook</h1>
-  <p>What would you like to remember?</p>
-  <button data-page="journal">Write a note</button>
-  <button data-native="members">Visit members</button>
+  <p id="notice" role="alert"></p>
+  <section id="summary" class="card hero">
+    Turn on scripts for this shell to see who is fronting.
+  </section>
+  <div id="latest"></div>
+  <div id="inbox"></div>
+  <button class="wide" data-page="switching">Log a switch</button>
+  <div id="quick"></div>
+  <h2>Quick note</h2>
+  <form data-action="journal.add">
+    <label
+      >What’s happening?<textarea id="entry" name="text" required></textarea>
+    </label>
+    <button>Save to journal</button>
+  </form>
+  <div id="system" class="row"></div>
+  <nav class="tabs" aria-label="Pages">
+    <button data-page="dashboard" aria-current="page">Home</button>
+    <button data-page="switching">Switch</button>
+    <button data-page="journal">Journal</button>
+    <button data-page="members">Members</button>
+    <button data-page="tools">More</button>
+  </nav>
 </main>
