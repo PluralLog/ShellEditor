@@ -1,1 +1,10 @@
-{"name":"plurallog-shell-editor","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test"}}
+{
+  "name": "plurallog-shell-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "swap": "node swap.mjs",
+    "test": "node --test"
+  }
+}
