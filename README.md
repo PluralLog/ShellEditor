@@ -1,6 +1,6 @@
 # Build a PluralLog shell
 
-Start with Daybook, a small journal with a home page and a writing page. You need Node.js 20 or newer. There are no dependencies to install.
+You can start with Daybook (there's a complete and a bare version), a complete shell for fronting, switch logs, journaling, member profiles, chat, notes and polls. You need Node.js 20 or newer. There are no dependencies to install.
 
 1. Edit the files in `src`. Start with `home.html` and `style.css`.
 2. Run `npm test` and `npm run build` from the project directory.
@@ -8,13 +8,17 @@ Start with Daybook, a small journal with a home page and a writing page. You nee
 
 You can also load the built file in the website editor. Try sample data first. The preview simulates edits and never sends a request to your endpoint.
 
+Daybook requests only the permissions its pages use. Start with sample data and enable scripts in Studio. On a device, saves and switches affect real records. Use a test profile while developing. Users can decline any permission, and each page explains what is missing.
+
+Try setting a greeting under Preferences, then return Home. The connection demo sends only a fixed greeting after review. Replace the placeholder endpoint with your own HTTPS service to get a response. For screens without a public write operation, choose Continue in System.
+
 ## Pages and colours
 
 In `config.json`, give your shell a name and set the background, ink and accent colours. Use them in CSS with `var(--background)`, `var(--ink)` and `var(--accent)`.
 
-Map each page name to an HTML file in `pages`. Keep `dashboard` as the starting page. System owns Settings. Add a page called `garden` and use `<button data-page="garden">Garden</button>` to open it. Use `data-native="members"` to visit the built-in members screen.
+Map each page name to an HTML file in `pages`. Use `dashboard` for Home. A submenu-only project can omit it. System owns Settings. Add a page called `garden` and use `<button data-page="garden">Garden</button>` to open it. Use `data-native="members"` to visit the built-in members screen.
 
-Write HTML fragments or generate them with React's renderToStaticMarkup before building. Keep files in one directory. The package limit is 1 MiB. System loads one shared stylesheet named `style.css`. It filters markup, removes inline scripts and event handlers, and accepts embedded PNG, JPEG, GIF and WebP images.
+Write HTML fragments or generate them with React's renderToStaticMarkup before building. Keep files in one directory. The package limit is 2 MiB. System loads one shared stylesheet named `style.css`. It filters markup, removes inline scripts and event handlers, and accepts embedded PNG, JPEG, GIF and WebP images.
 
 ## Save a journal entry
 
@@ -64,3 +68,36 @@ Ask for only what you use. Users can decline each permission. Check for missing 
 Put a PNG, JPEG, GIF or WebP file beside your HTML and use its filename in an image tag such as `<img src="leaf.png" alt="Leaf">`. The builder embeds images in the package. The size limit includes their encoded bytes.
 
 The event handler also receives `resources`. Read a custom text file with `resources["story.txt"]` or parse a JSON file with `JSON.parse(resources["levels.json"])`. Extra CSS and JavaScript files are available as text. Only style.css and main.js load automatically.
+
+## Swap between the full and bare projects
+
+`src` holds the complete Daybook app. `src-bare` holds a small starting point: one page, a short script and a few styles.
+
+```sh
+npm run swap        # switch to the other one
+npm run swap bare   # choose src-bare
+npm run swap full   # choose src
+npm run build
+```
+
+Swapping only changes which folder `npm run build` packages. It never moves or overwrites files, so your edits in both folders are kept. The choice is saved in `.source`, which Git ignores.
+
+## How Daybook works
+
+`main.js` has one function per page. Each returns parts: an element ID, its HTML and an optional key. A part is replaced only when its key changes, so a refresh leaves unfinished forms alone. Custom events live in `ACTIONS`. They return an operation, a message to show or nothing to redraw the page.
+
+Home shows who is fronting, unread notes for them and quick switches. Switch logs a front with co-fronting, co-conscious and passive influence roles. The switch log adds, corrects and deletes past records. System asks for confirmation before each delete, hide or archive.
+
+System sends up to 50 detailed records at a time. Use Older and Newer to load other pages. Insights covers the loaded page.
+
+The `examples` folder is not packaged. It keeps the record browser (`records.html` and `actions.json`) as a reference for every operation and its fields.
+
+
+
+# Webshells & Support
+
+If you encounter issues with webshell integrations, or have feature requests, do contact us as usual! However, we do not plan to provide implementation support or immense guidance, outside of enhancing the docs from time to time, and making sure there's functional examples if we make breaking changes. We suspect the community has this covered to the degree that's actually needed, and will develop those resources over time. 
+
+If you're unsure whether we'll help with something, just contact us anyways. Worst case scenario we'll clarify it's outside of our scope (and we'll probably still help if we can). 
+
+The JS files provided in the complete example are dense, and not immensely useful. We suggest starting with the docs and the bare example, and building up. The complete example is intended as a brief example of what all a webshell client can do. 
