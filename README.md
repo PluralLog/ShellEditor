@@ -93,7 +93,6 @@ System sends up to 50 detailed records at a time. Use Older and Newer to load ot
 The `examples` folder is not packaged. It keeps the record browser (`records.html` and `actions.json`) as a reference for every operation and its fields.
 
 
-
 # Webshells & Support
 
 If you encounter issues with webshell integrations, or have feature requests, do contact us as usual! However, we do not plan to provide implementation support or immense guidance, outside of enhancing the docs from time to time, and making sure there's functional examples if we make breaking changes. We suspect the community has this covered to the degree that's actually needed, and will develop those resources over time. 
