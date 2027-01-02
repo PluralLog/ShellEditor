@@ -1,7 +1,7 @@
 // Choose which source folder build.mjs packages. Files are never moved.
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-const sources = { full: "src", bare: "src-bare" };
+const sources = { full: "src", bare: "src-bare", berry: "src-berry" };
 const read = () => {
   try {
     const name = readFileSync(".source", "utf8").trim();
@@ -17,7 +17,7 @@ if (
 ) {
   const name = process.argv[2] ?? (read() === "full" ? "bare" : "full");
   if (!Object.hasOwn(sources, name)) {
-    console.error("Use: npm run swap [full|bare]");
+    console.error("Use: npm run swap [full|bare|berry]");
     process.exit(1);
   }
   writeFileSync(".source", name + "\n");

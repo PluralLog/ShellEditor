@@ -1,0 +1,56 @@
+{
+  "name": "BerryTree style",
+  "palette": {
+    "background": "#00102B",
+    "ink": "#F4F6FB",
+    "accent": "#8CA3C6"
+  },
+  "pages": {
+    "dashboard": "home.html",
+    "members": "members.html",
+    "member": "member.html",
+    "edit": "edit.html",
+    "folders": "folders.html",
+    "switching": "fronting.html",
+    "theme": "theme.html",
+    "stub": "stub.html"
+  },
+  "permissions": [
+    "script",
+    "storage",
+    "members",
+    "profiles",
+    "front",
+    "history",
+    "folders",
+    "relationships",
+    "switch",
+    "front.end",
+    "profiles.add",
+    "profiles.update",
+    "members.archive",
+    "folders.add",
+    "folders.update",
+    "folders.delete",
+    "members.update",
+    "relationships.add",
+    "fields",
+    "fields.add",
+    "fields.delete",
+    "fieldValues",
+    "fieldValues.update",
+    "journalEntries",
+    "journalEntries.add",
+    "history.add",
+    "link",
+    "folders.assign",
+    "memberTemplate",
+    "memberTemplate.update"
+  ],
+  "submenus": {
+    "memberDetail": "member",
+    "memberEdit": "edit",
+    "memberNew": "edit",
+    "memberFolders": "folders"
+  }
+}

@@ -1,0 +1,43 @@
+{bg-gradient:#1B1440,#00102B|angle:180}
+{descbg-gradient:#1F2350,#16233F|angle:160}
+{border:#818CF8|width:2|style:solid}
+{a:center}{size:26}{gradient:#F472B6,#A78BFA}**Juniper**{/gradient}{/size}{/a}
+{a:center}{c:#C4B5FD}*keeper of the night garden*{/c}{/a}
+{a:center}{badge:HOST|color:#A78BFA} {chip:night owl|color:#38BDF8} {chip:tea first|color:#F472B6}{/a}
+{divider:dotted|color:#A78BFA}
+{tabs}
+{tab:About}
+{canvas:w:290|h:150|bg:#0E1230|radius:18|borderwidth:2|border_gradient:#F472B6,#818CF8}
+{pos:x:16|y:16|w:160}
+{neon:#A78BFA}**Tonight**{/neon}
+-# Clear sky, slow morning
+{/pos}
+{pos:x:190|y:20}
+{ring:72|max:100|size:76|thickness:8|label:72%|color:#F472B6}
+{/pos}
+{pos:x:16|y:104|rotate:-3}
+{stamp:OPEN LATE|color:#FBBF24|angle:0}
+{/pos}
+{/canvas}
+> Leave the lamp on. Someone may still be walking home.
+{tab:Details}
+{collapse:Around others}
+{a:center}**Talkative** · happy to front alone{/a}
+***
+- **Comfort:** rain, __quiet rooms__
+- **Skip:** ~~early alarms~~
+{/collapse}
+{collapse:Energy}
+{progress:3|max:5|color:#34D399|label:Social battery}
+{progress:4|max:5|color:#38BDF8|label:Focus}
+{/collapse}
+{tab:Notes}
+{callout:info|title:Reaching me}
+Leave a note and I'll read it after dark.
+{/callout}
+{spoiler}The good biscuits are behind the rice.{/spoiler}
+| Time | Plan |
+|---|---|
+| 21:00 | Tea |
+| 22:30 | Stargazing |
+{/tabs}

@@ -100,3 +100,23 @@ If you encounter issues with webshell integrations, or have feature requests, do
 If you're unsure whether we'll help with something, just contact us anyways. Worst case scenario we'll clarify it's outside of our scope (and we'll probably still help if we can). 
 
 The JS files provided in the complete example are dense, and not immensely useful. We suggest starting with the docs and the bare example, and building up. The complete example is intended as a brief example of what all a webshell client can do. 
+
+## BerryTree-style shell
+
+`src-berry` is a BerryTree-style interface. Choose it with `npm run swap berry`, then `npm run build`.
+
+`berrytree.json` lists every accepted tag with its arguments, plus image slots and formats, border styles, fonts, field types and default theme colours. Every listed tag is now drawn. `{audio}` and `{spotify}` open links, `{drag}` is fixed in place, and `{countdown}` updates when the page redraws.
+
+Banners, avatars, frames and `{bg:...}` accept the name of a file in `src-berry` or an image saved in Image Library. See `api-wishlist` for the image loader, its limits and requested API additions. Icons are from Lucide; see `src-berry/icons-license.txt`.
+
+### Importing the BerryTree shell
+
+Import `dist/shell.json` in the System client's **Webshells** library. Enable scripts for the dashboard and grant the records you want to use. This package targets the record-capable client in this checkout. If member reads are disabled, the archived shell shows its labeled sample roster.
+
+The Subsystems tile reads and changes native parent membership. Folders can add or remove members, and Templates edits the native defaults used by the new-member form. User Report shows counts for the granted snapshot. Companion is a local named companion with a last-visit time. Friends, Privacy Buckets, Security and Import lead to native Settings.
+
+The separate [client preview](private-preview/README.md) contains the staging patch and its own import file. The normal shell build writes only `dist/shell.json`.
+
+### Showcase profile
+
+`src-berry/profile.txt` is the description of Juniper, the sample member. Paste it into any member's description to try the tags, or edit it to change the sample. In a custom field, `{bg...}` and `{border}` style that field only.
